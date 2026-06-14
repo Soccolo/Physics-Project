@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Self-Study Roadmap</title>
+<meta name="description" content="An intuition-first tour through physics: classical mechanics, the Lagrangian and Hamiltonian, gauge invariance, relativity, quantum mechanics, statistical mechanics and econophysics — the why before the equations.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+function toggleNav() { document.getElementById("sidenav").classList.toggle("open"); }
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="t1">Physics from<br>the Ground Up</span>
+    <span class="t2">Intuition first · the why before the equations</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleNav()" aria-expanded="false" aria-controls="sidenav">Topic menu ▾</button>
+  <div id="sidenav">
+  <hr>
+  <p class="menu-label">Topics</p>
+  <ul class="nav">
+    <li><a href="mechanics.html"><span class="n">1</span> Classical Mechanics</a></li>
+    <li><a href="lagrangian.html"><span class="n">2</span> Lagrangian &amp; Hamiltonian</a></li>
+    <li><a href="electromagnetism.html"><span class="n">3</span> Electromagnetism &amp; Gauge</a></li>
+    <li><a href="relativity.html"><span class="n">4</span> Special Relativity</a></li>
+    <li><a href="quantum.html"><span class="n">5</span> Quantum Mechanics</a></li>
+    <li><a href="thermodynamics.html"><span class="n">6</span> Thermodynamics</a></li>
+    <li><a href="statmech.html"><span class="n">7</span> Statistical Mechanics</a></li>
+    <li><a href="econophysics.html"><span class="n">8</span> Econophysics</a></li>
+  </ul>
+  <hr>
+  <ul class="nav">
+    <li><a href="roadmap.html" class="active"><span class="n">▸</span> Self-Study Roadmap</a></li>
+  </ul>
+  </div>
+</aside>
+<main>
+<div class="page">
+<p class="crumb"><b>Resources</b> · Reading list · Ordering</p>
+<h1>A Self-Study Roadmap</h1>
+<p class="lede">The condensed reading path I settled on for getting from a rusty-but-mathematical starting point all the way to quantum field theory and astrophysics — lean by design.</p>
+
+<h2>The philosophy</h2>
+<p>For someone with mathematical maturity but a few years away from physics, the goal is a <em>lean</em> path: the fewest books that still build the machinery properly, favouring texts that respect the reader's intelligence and that connect forward to where you are heading. The terse-and-elegant books (Landau, Susskind) reward mathematical readers far more than they punish, and skipping the hand-holding saves months. Below is the route, in order.</p>
+
+<h2>The lean physics path</h2>
+<p>Six books, in sequence, take you from foundations to the frontier:</p>
+<table>
+<tr><th>Stage</th><th>Book</th><th>What it builds</th></tr>
+<tr><td>Foundations</td><td>Susskind — <em>The Theoretical Minimum</em> (3 vols)</td><td>Classical mechanics, the <a href="lagrangian.html">Lagrangian/Hamiltonian</a> machinery, QM and special relativity, deliberately terse and exactly the apparatus needed later</td></tr>
+<tr><td>Electromagnetism</td><td>Griffiths — <em>Introduction to Electrodynamics</em></td><td>The clearest intro; sets up the <a href="electromagnetism.html">field-theory and gauge</a> intuition</td></tr>
+<tr><td>Quantum</td><td>Shankar — <em>Principles of Quantum Mechanics</em></td><td>Sits between Griffiths and Sakurai; can replace both for a mathematical reader</td></tr>
+<tr><td>Relativity &amp; fields</td><td>Landau &amp; Lifshitz Vol. 2 — <em>Classical Theory of Fields</em></td><td>Special relativity, general relativity and classical field theory in one brutal, efficient volume</td></tr>
+<tr><td>Quantum field theory</td><td>Zee — <em>QFT in a Nutshell</em></td><td>Conceptual depth without becoming a particle physicist; a viable standalone before Peskin &amp; Schroeder</td></tr>
+<tr><td>Quantum computing / astrophysics</td><td>Nielsen &amp; Chuang; Carroll &amp; Ostlie</td><td>The standard references for quantum information and for modern astrophysics, respectively</td></tr>
+</table>
+<p>That is six books instead of the eleven a more conventional list would prescribe — minimal given that the scope runs all the way to QFT and cosmology.</p>
+
+<h2>Alternatives worth knowing</h2>
+<p>A few substitutions, depending on taste. For a single systematic slim series rather than mixed authors, <strong>Wolfgang Nolting's <em>Theoretical Physics</em></strong> (Springer, 8 short volumes) runs classical mechanics → electrodynamics → relativity → thermodynamics → statistical mechanics → quantum mechanics → many-body theory, and is more digestible than Landau throughout. For the heavier traditional quantum sequence, <strong>Griffiths → Sakurai &amp; Napolitano</strong> replaces Shankar with a more formal Dirac-notation treatment that some prefer before QFT. And <strong>Peskin &amp; Schroeder</strong> remains the standard graduate QFT text once Zee has supplied the intuition.</p>
+
+<h2>The Feynman question</h2>
+<p>A natural temptation is to lean on the <strong>Feynman Lectures</strong>. They are wonderful but stop well short of QFT: Volume I covers classical mechanics, waves and thermodynamics; Volume II electromagnetism and classical fields; Volume III is an introductory, deliberately incomplete quantum mechanics that stops before scattering and perturbation theory. Feynman's <em>QED: The Strange Theory of Light and Matter</em> is popular science, not a technical treatment. The right role for the Lectures is as a <em>companion</em> for physical intuition — when Landau is too terse or a concept refuses to click, the matching Feynman chapter recalibrates you. Many physicists reread them throughout their careers for exactly that reason; few learn the subject from them alone.</p>
+
+<h2>Reading order, in one line</h2>
+<p>Susskind trilogy → Griffiths (E&amp;M) → Shankar (QM) → Landau &amp; Lifshitz Vol. 2 (relativity &amp; fields) → Zee (QFT) → Nielsen &amp; Chuang (quantum computing) → Carroll &amp; Ostlie (astrophysics) — dipping into Landau Vol. 1 early for the <a href="lagrangian.html">Lagrangian/Hamiltonian</a> formalism, since it feeds directly into everything that follows.</p>
+
+<div class="pn"><a href="econophysics.html">← Topic 7: Econophysics</a><a href="index.html">Home →</a></div>
+</div>
+
+<footer><div class="inner">
+<p><em>Physics from the Ground Up</em> — a personal set of intuition-first notes, written while working through Susskind's <em>Theoretical Minimum</em>, Griffiths, Landau &amp; Lifshitz and others. These are study notes, not a textbook; corrections and rabbit-holes welcome.</p>
+</div></footer>
+</main>
+</div>
+</body>
+</html>

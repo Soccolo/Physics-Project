@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Relativity</title>
+<meta name="description" content="An intuition-first tour through physics: classical mechanics, the Lagrangian and Hamiltonian, gauge invariance, relativity, quantum mechanics, statistical mechanics and econophysics — the why before the equations.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+function toggleNav() { document.getElementById("sidenav").classList.toggle("open"); }
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="t1">Physics from<br>the Ground Up</span>
+    <span class="t2">Intuition first · the why before the equations</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleNav()" aria-expanded="false" aria-controls="sidenav">Topic menu ▾</button>
+  <div id="sidenav">
+  <hr>
+  <p class="menu-label">Topics</p>
+  <ul class="nav">
+    <li><a href="mechanics.html"><span class="n">1</span> Classical Mechanics</a></li>
+    <li><a href="lagrangian.html"><span class="n">2</span> Lagrangian &amp; Hamiltonian</a></li>
+    <li><a href="electromagnetism.html"><span class="n">3</span> Electromagnetism &amp; Gauge</a></li>
+    <li><a href="relativity.html" class="active"><span class="n">4</span> Special Relativity</a></li>
+    <li><a href="quantum.html"><span class="n">5</span> Quantum Mechanics</a></li>
+    <li><a href="thermodynamics.html"><span class="n">6</span> Thermodynamics</a></li>
+    <li><a href="statmech.html"><span class="n">7</span> Statistical Mechanics</a></li>
+    <li><a href="econophysics.html"><span class="n">8</span> Econophysics</a></li>
+  </ul>
+  <hr>
+  <ul class="nav">
+    <li><a href="roadmap.html"><span class="n">▸</span> Self-Study Roadmap</a></li>
+  </ul>
+  </div>
+</aside>
+<main>
+<div class="page">
+<p class="crumb"><b>Topic 4</b> · Special Relativity</p>
+<h1>Special Relativity</h1>
+<p class="lede">Space and time are not separate stages on which events play out. They are one fabric, and the strangeness of relativity is what you get when you finally take that single fabric seriously.</p>
+
+<h2><span class="sn">§4.1</span>The one postulate that does all the work</h2>
+<p>A <strong>frame of reference</strong> is simply a point of view equipped with rulers and clocks — an observer, and the coordinates they use to label where and when things happen. An <strong>inertial frame</strong> is one moving at constant velocity (not accelerating), so that Newton's law of inertia holds in it. Special relativity asks what happens when two inertial observers, moving at constant speed relative to one another, compare notes.</p>
+<p>It follows from a single stubborn fact: the speed of light \(c\) is the same for every inertial observer, no matter how fast they themselves move. This sounds innocuous and is anything but. If you chase a beam of light at half its speed, you do not measure it receding at half speed — you measure it receding at the full \(c\), exactly as a stationary observer does. Something has to give, and what gives is the thing everyone had assumed was absolute: the idea that "now" is universal, and that two observers will always agree on the length of a metre and the duration of a second.</p>
+<div class="box"><span class="bt">The intuition: a clock made of light</span>
+<p>Picture a clock built from a pulse of light bouncing between two mirrors, one tick per round trip. For an observer moving past you, the mirrors are sliding sideways during each bounce, so the light must travel a longer, <em>diagonal</em> path between ticks — but it still travels at the same fixed speed \(c\), so each tick takes longer. <em>Their</em> clock, as you see it, runs slow. There is nothing wrong with their clock; the slowdown is forced by the geometry of a universe with one invariant speed. This is <strong>time dilation</strong> (moving clocks run slow), and an identical argument applied to rulers gives <strong>length contraction</strong> (moving objects shorten along their direction of motion).</p></div>
+<figure><img src="img/light-clock.svg" alt="Two light clocks side by side: one at rest with light bouncing straight up and down, one moving with light tracing a longer diagonal path."><figcaption>The light clock. At rest, light bounces straight up between two mirrors. Seen moving past, the same light must travel a longer diagonal — but at the same speed \(c\) — so each tick takes longer. A moving clock runs slow.</figcaption></figure>
+
+<h2><span class="sn">§4.2</span>Spacetime and the invariant interval</h2>
+<p>The resolution is to stop treating space and time separately. Merge them into a four-dimensional <strong>spacetime</strong>, in which a single happening — an <strong>event</strong>, meaning a specific place at a specific instant — has four coordinates \((t,x,y,z)\): one of time, three of space. Different observers disagree about the individual coordinates — your time is not their time, your length not their length — but they all agree on one particular combination, the <strong>spacetime interval</strong> between two events.</p>
+<div class="box def"><span class="bt">The invariant interval</span>
+<p>\[\Delta s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2,\]
+where \(\Delta\) ("delta") means "the difference in" — so \(\Delta t\) is the time elapsed between the two events, \(\Delta x\) the distance between them along the \(x\)-axis, and so on. The word <strong>invariant</strong> means the value is the same for every observer, whatever their motion: it is the true, frame-independent "distance" in spacetime. The minus signs in front of the space terms (the so-called <em>Minkowski signature</em>) are what make spacetime geometry different from the ordinary Euclidean geometry of Pythagoras' theorem — and they are the reason time and space, though unified, are not interchangeable.</p></div>
+<p>This is the relativistic echo of an idea from <a href="lagrangian.html">Topic 2</a>: physics is largely the search for the quantities that <em>don't</em> change under some transformation. There, symmetries of the Lagrangian gave conserved quantities. Here the transformation is the change from one inertial frame to another (a <strong>Lorentz transformation</strong>, the precise rule that mixes time and space coordinates when you change your speed), and the invariant it leaves untouched is the interval. Same philosophy, new arena.</p>
+<figure><img src="img/light-cone.svg" alt="A spacetime diagram with time vertical and space horizontal, showing a 45-degree light cone dividing the diagram into future, past, and elsewhere regions."><figcaption>The light cone of an event. The 45° lines are the paths of light rays. Events inside the cone are timelike-separated (one can cause the other); events outside are spacelike-separated — no causal link is possible, and observers may even disagree on their order.</figcaption></figure>
+<div class="box"><span class="bt">The sign of \(\Delta s^2\) sorts all of causality</span>
+<p>If \(\Delta s^2&gt;0\) the interval is called <em>timelike</em>: the two events are close enough in space and far enough apart in time that something travelling slower than light could get from one to the other, so one event can <strong>cause</strong> the other. If \(\Delta s^2&lt;0\) it is <em>spacelike</em>: no signal, not even light, can connect them, so neither can influence the other — and remarkably, different observers can even disagree about which one happened first. If \(\Delta s^2=0\) the two events lie exactly on a light ray. The invariant interval is therefore not merely a distance; it is the bookkeeping of cause and effect, dividing spacetime around any event into its accessible future, its influencing past, and an unreachable "elsewhere."</p></div>
+
+<h2><span class="sn">§4.3</span>Four-momentum, and \(E=mc^2\) as geometry</h2>
+<p>In <a href="mechanics.html">Topic 1</a> we wrote Newton's law as \(F=\dot p\) and promised that it would survive into relativity with \(p\) redefined. Here is the redefinition. Just as space and time merge into a single four-dimensional spacetime vector, <strong>energy</strong> and <strong>momentum</strong> merge into a single object called the <strong>four-momentum</strong>, \((E/c,\,\mathbf p)\): its "time part" is the energy and its "space part" is the ordinary momentum. And just as the interval is the invariant length of a spacetime displacement, the invariant length of the four-momentum turns out to be the particle's <strong>mass</strong>.</p>
+<div class="box thm"><span class="bt">The energy–momentum relation</span>
+<p>\[E^2=(pc)^2+(mc^2)^2.\]
+For a particle sitting at rest, the momentum \(p=0\), and this collapses to the most famous equation in physics:
+\[E=mc^2.\]
+Read it the right way: it is not, first and foremost, "matter can be converted into energy." It is the statement that <strong>mass is the rest-energy of a body</strong> — the energy it possesses simply by existing, even when motionless — and that this rest-energy is the frame-independent length of its energy–momentum vector. Energy and momentum are the time and space components of one geometric object, and mass is its invariant magnitude. \(E=mc^2\) is, at heart, a theorem of spacetime geometry.</p></div>
+<p>For a massless particle such as the photon (the particle of light), \(m=0\) gives \(E=pc\): pure momentum, no rest-energy, and forever travelling at \(c\) because it has no rest frame in which to sit still.</p>
+
+<h2><span class="sn">§4.4</span>Where this leads</h2>
+<p>Special relativity is "special" because it assumes flat spacetime and ignores gravity. Letting spacetime <em>curve</em> in response to the energy and momentum within it gives <em>general</em> relativity, in which gravity stops being a force and becomes the geometry of the fabric itself — the rabbit-hole the <a href="roadmap.html">roadmap</a> points to via Carroll. Marrying special relativity to <a href="quantum.html">quantum mechanics</a>, meanwhile, forces fields into existence and gives quantum field theory — and the gauge principle of <a href="electromagnetism.html">Topic 3</a> is what tells those fields how to behave.</p>
+
+<div class="pn"><a href="electromagnetism.html">← Topic 3: Electromagnetism &amp; Gauge</a><a href="quantum.html">Topic 5: Quantum Mechanics →</a></div>
+</div>
+
+<footer><div class="inner">
+<p><em>Physics from the Ground Up</em> — a personal set of intuition-first notes, written while working through Susskind's <em>Theoretical Minimum</em>, Griffiths, Landau &amp; Lifshitz and others. These are study notes, not a textbook; corrections and rabbit-holes welcome.</p>
+</div></footer>
+</main>
+</div>
+</body>
+</html>

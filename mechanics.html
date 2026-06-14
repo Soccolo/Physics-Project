@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical Mechanics</title>
+<meta name="description" content="An intuition-first tour through physics: classical mechanics, the Lagrangian and Hamiltonian, gauge invariance, relativity, quantum mechanics, statistical mechanics and econophysics — the why before the equations.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+function toggleNav() { document.getElementById("sidenav").classList.toggle("open"); }
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="t1">Physics from<br>the Ground Up</span>
+    <span class="t2">Intuition first · the why before the equations</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleNav()" aria-expanded="false" aria-controls="sidenav">Topic menu ▾</button>
+  <div id="sidenav">
+  <hr>
+  <p class="menu-label">Topics</p>
+  <ul class="nav">
+    <li><a href="mechanics.html" class="active"><span class="n">1</span> Classical Mechanics</a></li>
+    <li><a href="lagrangian.html"><span class="n">2</span> Lagrangian &amp; Hamiltonian</a></li>
+    <li><a href="electromagnetism.html"><span class="n">3</span> Electromagnetism &amp; Gauge</a></li>
+    <li><a href="relativity.html"><span class="n">4</span> Special Relativity</a></li>
+    <li><a href="quantum.html"><span class="n">5</span> Quantum Mechanics</a></li>
+    <li><a href="thermodynamics.html"><span class="n">6</span> Thermodynamics</a></li>
+    <li><a href="statmech.html"><span class="n">7</span> Statistical Mechanics</a></li>
+    <li><a href="econophysics.html"><span class="n">8</span> Econophysics</a></li>
+  </ul>
+  <hr>
+  <ul class="nav">
+    <li><a href="roadmap.html"><span class="n">▸</span> Self-Study Roadmap</a></li>
+  </ul>
+  </div>
+</aside>
+<main>
+<div class="page">
+<p class="crumb"><b>Topic 1</b> · Classical Mechanics</p>
+<h1>Classical Mechanics</h1>
+<p class="lede">A snapshot of where something is isn't enough to know its future. The deepest reframing of mechanics is to ask: what is the smallest piece of data that makes tomorrow inevitable?</p>
+
+<h2><span class="sn">§1.1</span>The vocabulary we cannot avoid</h2>
+<p>Before anything moves, we need a handful of words, each of which has a precise meaning that ordinary speech blurs. I will define them once, carefully, and then use them freely for the rest of the site.</p>
+<div class="box def"><span class="bt">The basic quantities</span>
+<ul>
+<li><strong>Position</strong> — where an object is, given as coordinates (for instance its distance along a line, or its \((x,y,z)\) in space). We usually write it \(x\) or, when we want to allow exotic coordinates like angles, \(q\).</li>
+<li><strong>Velocity</strong> — the rate at which position changes with time: \(v=\mathrm dx/\mathrm dt\). It has a direction as well as a size, so it is a <em>vector</em>; its size alone is the <strong>speed</strong>. The notation \(\dot x\) (a dot over the symbol) is Newton's shorthand for "the time-derivative of," so \(\dot x=v\).</li>
+<li><strong>Acceleration</strong> — the rate at which <em>velocity</em> changes: \(a=\mathrm dv/\mathrm dt=\ddot x\). An object speeding up, slowing down, or merely turning is accelerating, because in each case its velocity vector is changing.</li>
+<li><strong>Mass</strong> — a measure of how much an object resists being accelerated. The same push produces a smaller acceleration on a more massive object. (This is <em>inertial</em> mass; it happens also to govern gravity, a coincidence Einstein later made the cornerstone of general relativity.)</li>
+<li><strong>Momentum</strong> — mass times velocity, \(p=mv\). Loosely, "how much motion" an object carries: hard to start, hard to stop, and proportional to both how heavy it is and how fast it goes. Like velocity it is a vector.</li>
+</ul></div>
+<p>Three more words — <em>force</em>, <em>energy</em> and its companion <em>work</em> — deserve their own sections below, because they are the ones most often used without being pinned down.</p>
+
+<h2><span class="sn">§1.2</span>The state of a system</h2>
+<p>Now the central question, which sounds trivial and isn't: what do you need to know <em>now</em> to predict a system's entire future? A ball at rest at position \(x\) will do something very different from a ball hurtling past \(x\) at high speed. So position alone is not enough — you also need to know how it is moving. The minimal complete description is <strong>where it is and how it's moving</strong>: its position \(q\) and its momentum \(p\).</p>
+<div class="box def"><span class="bt">State and phase space</span>
+<p>The instantaneous <strong>state</strong> of a system is the pair \((q,p)\) — generalised position and generalised momentum. The space of all possible states is <strong>phase space</strong>: an abstract space in which each axis is one coordinate or one momentum, so that a single point fixes the entire condition of the system <em>right now</em>. Its history and future trace a single curve sliding through that space.</p></div>
+<p>The word "generalised" is doing quiet work here. We are not restricted to ordinary straight-line position; \(q\) might be an angle, an arc length, or any coordinate convenient for the problem, and \(p\) is then the matching "momentum" for that coordinate. This flexibility is what makes the framework so powerful, and we will cash it in fully in the <a href="lagrangian.html">next topic</a>.</p>
+<p>This is a profound shift of viewpoint. Mechanics stops being "a particle moving along a line" and becomes <em>the geometry of a flow through phase space</em>. The whole apparatus of classical mechanics — and a surprising amount of what comes later — is the study of how points stream through this space.</p>
+<figure><img src="img/phase-space.svg" alt="A phase-space diagram with horizontal axis q (position) and vertical axis p (momentum). A single point marks the state, and an elliptical curve shows its trajectory over time."><figcaption>The state of a system is a single point in phase space, fixed by position \(q\) and momentum \(p\) together. As time passes, that point traces a trajectory — for an oscillator, a closed loop. Classical mechanics is the geometry of this flow.</figcaption></figure>
+<div class="box"><span class="bt">Partners, not a hierarchy</span>
+<p>It is tempting to think of position as primary and momentum as a derived afterthought ("how fast the position is changing"). Resist it. In the deepest formulation, \(q\) and \(p\) are <strong>partners on an equal footing</strong> — the symmetry between them is the heart of the <a href="lagrangian.html">Hamiltonian formalism</a> and the source of the <em>symplectic</em> structure (a geometric pairing of position and momentum directions, which we meet properly in Topic 2) that reappears everywhere, from optics to quantum mechanics to the conserved-wealth models of <a href="econophysics.html">econophysics</a>. Watch for the moment, in the next topic, when the equations of motion become almost perfectly symmetric in \(q\) and \(p\), broken only by a single minus sign.</p></div>
+
+<h2><span class="sn">§1.3</span>Determinism and reversibility</h2>
+<p>Classical mechanics rests on a quiet but strong assumption: the present state determines the future <em>uniquely</em>, and equally determines the past. <strong>Determinism</strong> means that, given the exact state now, the laws fix every future state with no room for chance. <strong>Reversibility</strong> means the laws work equally well run backwards: run them forward and you get tomorrow; run them backward and you recover yesterday. Both follow from the mathematical form of the equations of motion, which are unchanged if you replace time \(t\) by \(-t\).</p>
+<p>This time-reversibility sits in sharp tension with the everyday fact that eggs do not unscramble and heat does not flow from cold to hot. How can one-way behaviour come from two-way laws? We hold that puzzle until <a href="thermodynamics.html">thermodynamics</a> and <a href="statmech.html">statistical mechanics</a>, where the resolution turns out to be about counting and probability rather than about the laws themselves.</p>
+
+<h2><span class="sn">§1.4</span>Force, and the better form of Newton's law</h2>
+<div class="box def"><span class="bt">Force</span>
+<p>A <strong>force</strong> is any influence that changes an object's motion — a push or a pull. Quantitatively it is whatever causes momentum to change; its size is measured in newtons (one newton accelerates one kilogram at one metre per second per second). Forces are vectors: they have direction, and several forces on one body add as vectors, tip-to-tail.</p></div>
+<p>Newton's second law, \(F=ma\), is really the statement that <em>objects keep doing what they are doing unless a force pushes them off it</em>. Acceleration is not something an object wants; it is the visible sign of a force. But the textbook form hides a better one. Since momentum is \(p=mv\), and force changes momentum, the cleanest statement is:</p>
+<div class="box thm"><span class="bt">Newton's second law, the clean form</span>
+<p>\[F=\frac{\mathrm dp}{\mathrm dt}.\]
+The force equals the rate of change of momentum. This is superior to \(F=ma\) for two reasons: it still holds when the mass varies (a rocket burning fuel, a raindrop accreting water as it falls), and it survives unchanged into <a href="relativity.html">special relativity</a>, where \(p\) is redefined but "force is the rate of change of momentum" remains exactly true. Whenever you see \(F=ma\), read it as the special case of \(F=\dot p\) in which the mass is constant, so that \(\dot p=m\dot v=ma\).</p></div>
+
+<h2><span class="sn">§1.5</span>Energy and work</h2>
+<p>These two words are the most overused and least defined in all of physics, so we take them slowly. They are defined in terms of each other.</p>
+<div class="box def"><span class="bt">Work</span>
+<p><strong>Work</strong> is the energy transferred to an object when a force pushes it through a distance. For a constant force \(F\) acting along a straight displacement \(d\) in the same direction, the work done is simply
+\[W=Fd.\]
+If the force acts at an angle to the motion, only the component of the force along the direction of travel counts, giving \(W=Fd\cos\theta\); a force perpendicular to the motion (\(\theta=90^\circ\)) does <em>no</em> work at all. For a force that varies along the path, we add up the contributions with an integral, \(W=\int F\,\mathrm dx\) — work is the area under the force-versus-position graph. The unit of work, and of energy, is the joule (one joule is one newton acting through one metre).</p></div>
+<div class="box def"><span class="bt">Energy, kinetic and potential</span>
+<p><strong>Energy</strong> is the capacity to do work — a kind of currency that can be stored, moved, and spent, but (as we will see) never created or destroyed. It comes in many forms; two are fundamental in mechanics:</p>
+<ul>
+<li><strong>Kinetic energy</strong> — the energy an object has by virtue of its motion, \(T=\tfrac12 mv^2\). A faster or heavier object carries more; bringing it to rest releases exactly that energy.</li>
+<li><strong>Potential energy</strong> — energy stored by virtue of <em>position</em> within a force field, written \(V\). A raised weight stores gravitational potential energy \(V=mgh\) (mass times the gravitational acceleration \(g\) times height \(h\)); a stretched spring stores elastic potential energy. "Potential" because it is poised to be converted into motion: release the weight and \(V\) turns into \(T\) as it falls.</li>
+</ul></div>
+<div class="box thm"><span class="bt">The work–energy principle, and conservation of energy</span>
+<p>The total work done on an object equals the change in its kinetic energy: push something and you speed it up by exactly the energy you supplied. When the only forces are ones that store energy as potential energy (gravity, springs — so-called <em>conservative</em> forces), the sum \(T+V\) never changes: energy merely shifts between kinetic and potential forms. This is <strong>conservation of energy</strong>, the first and most useful of the great conservation laws, and in <a href="lagrangian.html">Topic 2</a> we will see it is no accident but the consequence of a symmetry.</p></div>
+<p>A note on the word <em>conservative</em>: a force is called conservative when the work it does moving an object between two points doesn't depend on the route taken — only on the endpoints. Gravity is conservative; friction is not, because a longer path rubs away more energy. Only conservative forces can be described by a potential energy \(V\), and this same path-independence idea returns, dressed differently, as the state-function concept in <a href="thermodynamics.html">thermodynamics</a>.</p>
+
+<h2><span class="sn">§1.6</span>Fields and the Lorentz force</h2>
+<div class="box def"><span class="bt">Field</span>
+<p>A <strong>field</strong> is a physical quantity that has a value at every point of space (and possibly time). A temperature field assigns a temperature to each point of a room; a <em>force field</em> assigns a force (a vector) to each point, telling a test object placed there which way and how hard it would be pushed. The <strong>electric field</strong> \(\mathbf E\) and <strong>magnetic field</strong> \(\mathbf B\) are the two that govern charged particles, and they are the subject of <a href="electromagnetism.html">Topic 3</a>. For now, treat them simply as "arrows filling space" that exert forces on a charge.</p></div>
+<p>The force on a particle carrying electric <strong>charge</strong> \(q\) (a property, measured in coulombs, that determines how strongly it couples to electric and magnetic fields) moving with velocity \(\mathbf v\) is the <strong>Lorentz force</strong>:
+\[\mathbf F=q\mathbf E+q\,\mathbf v\times\mathbf B.\]
+The electric part, \(q\mathbf E\), is conventional — a push along the direction of \(\mathbf E\). The magnetic part, \(q\,\mathbf v\times\mathbf B\), is strange and worth dwelling on, because it is the seed of everything in Topic 3. The symbol \(\times\) is the <em>cross product</em>, an operation on two vectors that yields a third vector perpendicular to both; its size is largest when the two vectors are at right angles and zero when they are parallel.</p>
+<figure><img src="img/lorentz-force.svg" alt="A charged particle moving in a magnetic field pointing into the page, following a circular path. Its velocity is tangent to the circle and the magnetic force points toward the centre."><figcaption>The magnetic part of the Lorentz force, \(q\mathbf v\times\mathbf B\), is always perpendicular to the velocity. It cannot change the particle's speed — only bend its path — so a charge in a uniform field circles forever at constant speed.</figcaption></figure>
+<div class="box"><span class="bt">Why magnetism does no work</span>
+<p>Because the cross product \(\mathbf v\times\mathbf B\) is always <em>perpendicular</em> to the velocity \(\mathbf v\), the magnetic force is too. And a force perpendicular to the motion does no work (recall \(\theta=90^\circ\) gives \(W=Fd\cos90^\circ=0\)): it can change a particle's <em>direction</em> but never its <em>speed</em>. Magnetic fields therefore bend trajectories into circles and helices without ever adding or removing energy. This is why a charged particle in a uniform magnetic field travels forever in a circle at constant speed — the force forever points to the centre, like the tension in a whirled string.</p></div>
+<p>That velocity-dependence is also mathematically awkward. The whole tidy picture of "force as the slope of a potential-energy landscape" breaks for a force that depends on how fast you are going and in which direction — you cannot write \(q\,\mathbf v\times\mathbf B\) as the slope of any stored-energy landscape. This awkwardness is not a nuisance to be patched; it is a signpost. It is precisely what forces us, in the next topic, to upgrade from forces to the <a href="lagrangian.html">Lagrangian and Hamiltonian</a> machinery, the only framework in which electromagnetism becomes clean.</p>
+
+<h2><span class="sn">§1.7</span>What we have, and what is missing</h2>
+<p>We now have the arena (phase space), the object that lives in it (the state \((q,p)\)), the rule that moves it (force as the rate of change of momentum), and the bookkeeping of energy and work. What we do <em>not</em> yet have is a way of writing the laws that (a) works in any coordinates we please — angles, distances, strange hybrids — (b) handles constraints gracefully, and (c) makes symmetries and conservation laws transparent. Newton's vectors are clumsy for all three. The fix is one of the most beautiful reformulations in all of science, and it is where we turn next.</p>
+
+<div class="pn"><a href="index.html">← Home</a><a href="lagrangian.html">Topic 2: Lagrangian &amp; Hamiltonian →</a></div>
+</div>
+
+<footer><div class="inner">
+<p><em>Physics from the Ground Up</em> — a personal set of intuition-first notes, written while working through Susskind's <em>Theoretical Minimum</em>, Griffiths, Landau &amp; Lifshitz and others. These are study notes, not a textbook; corrections and rabbit-holes welcome.</p>
+</div></footer>
+</main>
+</div>
+</body>
+</html>

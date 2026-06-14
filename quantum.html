@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Mechanics</title>
+<meta name="description" content="An intuition-first tour through physics: classical mechanics, the Lagrangian and Hamiltonian, gauge invariance, relativity, quantum mechanics, statistical mechanics and econophysics — the why before the equations.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+function toggleNav() { document.getElementById("sidenav").classList.toggle("open"); }
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="t1">Physics from<br>the Ground Up</span>
+    <span class="t2">Intuition first · the why before the equations</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleNav()" aria-expanded="false" aria-controls="sidenav">Topic menu ▾</button>
+  <div id="sidenav">
+  <hr>
+  <p class="menu-label">Topics</p>
+  <ul class="nav">
+    <li><a href="mechanics.html"><span class="n">1</span> Classical Mechanics</a></li>
+    <li><a href="lagrangian.html"><span class="n">2</span> Lagrangian &amp; Hamiltonian</a></li>
+    <li><a href="electromagnetism.html"><span class="n">3</span> Electromagnetism &amp; Gauge</a></li>
+    <li><a href="relativity.html"><span class="n">4</span> Special Relativity</a></li>
+    <li><a href="quantum.html" class="active"><span class="n">5</span> Quantum Mechanics</a></li>
+    <li><a href="thermodynamics.html"><span class="n">6</span> Thermodynamics</a></li>
+    <li><a href="statmech.html"><span class="n">7</span> Statistical Mechanics</a></li>
+    <li><a href="econophysics.html"><span class="n">8</span> Econophysics</a></li>
+  </ul>
+  <hr>
+  <ul class="nav">
+    <li><a href="roadmap.html"><span class="n">▸</span> Self-Study Roadmap</a></li>
+  </ul>
+  </div>
+</aside>
+<main>
+<div class="page">
+<p class="crumb"><b>Topic 5</b> · Quantum Mechanics</p>
+<h1>Quantum Mechanics</h1>
+<p class="lede">The hardest adjustment isn't the weirdness — it's accepting that the state of a system is no longer a point in phase space but a vector in an abstract space, and that what you measure is only a shadow of it.</p>
+
+<h2><span class="sn">§5.1</span>The state is a vector</h2>
+<p>In <a href="mechanics.html">classical mechanics</a> the state of a system was a point \((q,p)\) in phase space — a definite position and a definite momentum. Quantum mechanics makes a radical replacement: the state is a <strong>vector</strong>. A vector here means an element of an abstract space that can be added to other vectors and scaled by numbers — not an arrow in ordinary space, but the same algebraic idea, living in a space whose "directions" are the possible distinct outcomes. This space is called a <strong>Hilbert space</strong> (a vector space equipped with a notion of length and angle, possibly with infinitely many dimensions). The state vector is written \(|\psi\rangle\), in a notation due to Dirac called a <em>ket</em>; \(\psi\) ("psi") is just the traditional name for the quantum state. Crucially, the state does not in general possess a definite position or momentum at all — those become things you can <em>ask about</em>, not properties the system simply <em>has</em>.</p>
+<figure><img src="img/state-vector.svg" alt="A 2D diagram with axes labelled the |0> state and the |1> state, and a vector psi at an angle, with its projections onto each axis marked."><figcaption>A quantum state as a vector. \(|\psi\rangle\) is a superposition \(\alpha|0\rangle + \beta|1\rangle\); its components along the basis directions are the amplitudes, and their squared magnitudes \(|\alpha|^2\), \(|\beta|^2\) give the probabilities of each measurement outcome.</figcaption></figure>
+<div class="box def"><span class="bt">Superposition and amplitudes</span>
+<p>Because states are vectors, they can be added: a quantum state can be a <strong>superposition</strong> of others, \(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\), meaning the system is in a blend of the possibilities \(|0\rangle\) and \(|1\rangle\) at once. The coefficients \(\alpha,\beta\) are called <strong>amplitudes</strong>, and they are <em>complex numbers</em> — numbers with a "real" and an "imaginary" part, which you can picture as little arrows with a length and an angle. When you measure, the probability of finding the system in state \(|0\rangle\) is \(|\alpha|^2\) (the squared length of that amplitude), and the amplitudes are scaled so the probabilities sum to one. The use of complex numbers is not decorative: it is what lets amplitudes <strong>interfere</strong>, adding and cancelling like overlapping ripples on water, and that interference is the source of every distinctively quantum phenomenon.</p></div>
+<p>If you have a mathematical background, the cleanest way in is to take this linear-algebra structure as primary: states are vectors, and everything else is something you can <em>do</em> to vectors.</p>
+
+<h2><span class="sn">§5.2</span>Observables are operators</h2>
+<p>If the state is a vector, what is a measurement? It is an <strong>operator</strong> — a rule that takes one vector and returns another, the quantum analogue of a function. (A simple operator might rotate or stretch a vector; the operators of quantum mechanics are of this linear kind.) Every measurable quantity — position, momentum, energy, spin — is represented by its own operator, written with a "hat": \(\hat x,\hat p,\hat H,\dots\) The possible <em>outcomes</em> of a measurement are the operator's <strong>eigenvalues</strong> (the special values \(\lambda\) for which the operator merely scales certain vectors, \(\hat A|v\rangle=\lambda|v\rangle\), rather than reorienting them), and immediately after the measurement the state "collapses" onto the corresponding <strong>eigenvector</strong> — the special vector belonging to the outcome you got.</p>
+<div class="box thm"><span class="bt">The commutator and the uncertainty principle</span>
+<p>Operators, unlike ordinary numbers, generally do not <strong>commute</strong>: the order in which you apply them matters, just as putting on socks then shoes differs from shoes then socks. The mismatch is captured by the <strong>commutator</strong> \([\hat A,\hat B]=\hat A\hat B-\hat B\hat A\), which is zero only if the order makes no difference. Position and momentum famously fail to commute:
+\[[\hat x,\hat p]=\hat x\hat p-\hat p\hat x=i\hbar,\]
+where \(i\) is the imaginary unit and \(\hbar\) ("h-bar") is the reduced Planck constant, the tiny number that sets the scale of all quantum effects. This single line <em>is</em> the Heisenberg uncertainty principle. Because \(\hat x\) and \(\hat p\) cannot be made definite simultaneously, no state has both a sharp position and a sharp momentum; sharpening one necessarily blurs the other, obeying \(\Delta x\,\Delta p\ge\hbar/2\) (where \(\Delta\) here means the spread, or uncertainty, in a quantity).</p></div>
+<div class="box"><span class="bt">The classical ghost in the commutator</span>
+<p>That \(i\hbar\) is not arbitrary. Recall the lone minus sign in <a href="lagrangian.html">Hamilton's equations</a> — the symplectic pairing of \(q\) and \(p\). The quantum commutator \([\hat x,\hat p]=i\hbar\) is the direct descendant of that classical structure (formally, the classical <em>Poisson bracket</em> promoted to a commutator). The partnership of position and momentum that we first met as a curiosity in Topic 1 turns out to be the very thing that, scaled by \(\hbar\), makes the quantum world uncertain.</p></div>
+
+<h2><span class="sn">§5.3</span>Time evolution: the Hamiltonian returns</h2>
+<p>How does a quantum state change in time? By the rule that the <a href="lagrangian.html">Hamiltonian</a> — now promoted to the energy <em>operator</em> \(\hat H\) — generates time evolution, exactly as it did classically:</p>
+<div class="box def"><span class="bt">The Schrödinger equation</span>
+<p>\[i\hbar\,\frac{\partial}{\partial t}|\psi\rangle=\hat H\,|\psi\rangle.\]
+In words: the rate of change of the state in time is given by acting on it with the energy operator. This is the quantum equation of motion, and — strikingly — it is <em>deterministic and reversible</em>, just like Newton's laws: the state vector evolves perfectly smoothly and predictably. The randomness of quantum mechanics enters only at the moment of <strong>measurement</strong>, when that smoothly-evolving vector abruptly collapses onto one eigenvector, with the probabilities set by the amplitudes. Reconciling these two modes of change — smooth evolution and sudden collapse — is the <em>measurement problem</em>, the part of quantum mechanics still genuinely argued over today.</p></div>
+<p>Notice the pattern: it was the Hamiltonian, not the Lagrangian, that survived into quantum mechanics, precisely because of its double role from Topic 2 as both energy and generator of time evolution. The choice we made there to develop the Hamiltonian picture pays off here.</p>
+
+<h2><span class="sn">§5.4</span>Aharonov–Bohm: the potentials were real all along</h2>
+<p>We left <a href="electromagnetism.html">Topic 3</a> with a puzzle. The potentials \(\varphi,\mathbf A\) carry gauge-dependent information that the physical fields \(\mathbf E,\mathbf B\) do not — so are the potentials mere bookkeeping? Classically, yes. Quantum mechanically, emphatically no.</p>
+<div class="box thm"><span class="bt">The Aharonov–Bohm effect</span>
+<p>Send a charged particle — as a quantum wave, since in quantum mechanics particles have wave-like character — around <em>both</em> sides of a tightly wound coil of current (a <strong>solenoid</strong>), which confines a magnetic field entirely to its interior. Outside the solenoid the magnetic field \(\mathbf B\) is exactly zero — yet the vector potential \(\mathbf A\) is not. The two halves of the wave pick up different quantum phases (recall: a phase is the angle of the complex amplitude) from \(\mathbf A\), and when they recombine they <strong>interfere</strong>, shifting the observed pattern of bright and dark bands. The particle is demonstrably affected despite never passing through any magnetic field.</p></div>
+<figure><img src="img/aharonov-bohm.svg" alt="An electron source on the left, two paths splitting around a solenoid, recombining at a screen on the right where an interference pattern forms."><figcaption>The Aharonov–Bohm effect. The electron wave splits around a solenoid with \(\mathbf B = 0\) everywhere along both paths, yet the enclosed magnetic flux shifts the interference pattern — vindicating the potential \(\mathbf A\) as physically real, not mere bookkeeping.</figcaption></figure>
+<p>What saves gauge invariance is beautiful. The measurable phase shift depends only on the integral of \(\mathbf A\) <em>around the closed loop</em> formed by the two paths — and that loop integral equals the magnetic <strong>flux</strong> (the total amount of magnetic field threading through the loop), which is gauge invariant even though \(\mathbf A\) itself is not. So the potentials matter physically, exactly as the canonical-momentum wrinkle of Topic 3 hinted they would, and yet gauge invariance survives intact: only the gauge-invariant combination is ever observable. This is why electromagnetism is most honestly described not by the fields but by the potentials and their gauge structure — the lesson that, generalised, becomes the gauge theories of the whole Standard Model.</p>
+
+<h2><span class="sn">§5.5</span>Where this opens out</h2>
+<p>Quantum mechanics as presented here describes a fixed number of particles. Marrying it to <a href="relativity.html">special relativity</a> — where energy can be converted into new particles and back — forces the upgrade to quantum field theory, in which particles are excitations of underlying fields and the gauge principle dictates their interactions. And the same linear-algebra-of-states structure, restricted to small finite-dimensional systems, is the mathematics of quantum computing. The <a href="roadmap.html">roadmap</a> points the way through both.</p>
+
+<div class="pn"><a href="relativity.html">← Topic 4: Special Relativity</a><a href="thermodynamics.html">Topic 6: Thermodynamics →</a></div>
+</div>
+
+<footer><div class="inner">
+<p><em>Physics from the Ground Up</em> — a personal set of intuition-first notes, written while working through Susskind's <em>Theoretical Minimum</em>, Griffiths, Landau &amp; Lifshitz and others. These are study notes, not a textbook; corrections and rabbit-holes welcome.</p>
+</div></footer>
+</main>
+</div>
+</body>
+</html>

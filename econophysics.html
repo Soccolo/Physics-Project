@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Econophysics</title>
+<meta name="description" content="An intuition-first tour through physics: classical mechanics, the Lagrangian and Hamiltonian, gauge invariance, relativity, quantum mechanics, statistical mechanics and econophysics — the why before the equations.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+function toggleNav() { document.getElementById("sidenav").classList.toggle("open"); }
+</script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="t1">Physics from<br>the Ground Up</span>
+    <span class="t2">Intuition first · the why before the equations</span>
+  </a>
+  <button class="menu-toggle" onclick="toggleNav()" aria-expanded="false" aria-controls="sidenav">Topic menu ▾</button>
+  <div id="sidenav">
+  <hr>
+  <p class="menu-label">Topics</p>
+  <ul class="nav">
+    <li><a href="mechanics.html"><span class="n">1</span> Classical Mechanics</a></li>
+    <li><a href="lagrangian.html"><span class="n">2</span> Lagrangian &amp; Hamiltonian</a></li>
+    <li><a href="electromagnetism.html"><span class="n">3</span> Electromagnetism &amp; Gauge</a></li>
+    <li><a href="relativity.html"><span class="n">4</span> Special Relativity</a></li>
+    <li><a href="quantum.html"><span class="n">5</span> Quantum Mechanics</a></li>
+    <li><a href="thermodynamics.html"><span class="n">6</span> Thermodynamics</a></li>
+    <li><a href="statmech.html"><span class="n">7</span> Statistical Mechanics</a></li>
+    <li><a href="econophysics.html" class="active"><span class="n">8</span> Econophysics</a></li>
+  </ul>
+  <hr>
+  <ul class="nav">
+    <li><a href="roadmap.html"><span class="n">▸</span> Self-Study Roadmap</a></li>
+  </ul>
+  </div>
+</aside>
+<main>
+<div class="page">
+<p class="crumb"><b>Topic 8</b> · Econophysics</p>
+<h1>Econophysics</h1>
+<p class="lede">Money never leaves the financial system — it only changes form, between capital at risk and capital at rest. That single observation turns a market into something a physicist recognises immediately.</p>
+
+<h2><span class="sn">§8.1</span>What econophysics is</h2>
+<p><strong>Econophysics</strong> is the application of methods developed in physics — especially statistical mechanics and the mathematics of random processes — to economic and financial systems. The bet behind it is that a market of many interacting traders has something deep in common with a gas of many interacting molecules: in both, the collective behaviour of the whole follows statistical laws that don't depend on the unknowable details of each individual part. This chapter draws the parallels, and then, importantly, marks where they break.</p>
+
+<h2><span class="sn">§8.2</span>A market as a Hamiltonian system</h2>
+<p>Here is an intuition worth taking seriously. At any instant, wealth in the financial system sits in one of two broad forms: <em>deployed and at risk</em> (stocks, positions, capital actively generating returns) or <em>stored and safe</em> (cash, bonds, reserves waiting to be put to work). Capital sloshes between the two, but — in a closed system, with no money entering or leaving — the total is conserved. That is exactly the structure of a <a href="lagrangian.html">Hamiltonian system</a> from Topic 2, where the Hamiltonian \(H=T+V\) (kinetic plus potential energy) stays constant while energy shifts back and forth between the two forms.</p>
+<div class="box"><span class="bt">The analogy, made precise</span>
+<ul>
+<li><strong>Kinetic energy ↔ liquid capital</strong> — deployed, in motion, at risk, generating returns. (Kinetic energy, recall from Topic 1, is the energy of motion, \(\tfrac12mv^2\).)</li>
+<li><strong>Potential energy ↔ stored capital</strong> — cash and bonds, value held in reserve, poised to be released into the market. (Potential energy is stored energy, like a raised weight ready to fall.)</li>
+<li><strong>The Hamiltonian ↔ total wealth</strong> — conserved, under the closed-system assumption, as capital converts between the two forms, just as \(H\) is conserved as energy converts between kinetic and potential.</li>
+</ul>
+<p>This is not merely poetic. It maps onto a real body of work, the <strong>Boltzmann–Gibbs models</strong> of wealth (named for the founders of statistical mechanics), in which money flows between agents the way energy flows between particles in a gas.</p></div>
+<figure><img src="img/wealth-hamiltonian.svg" alt="Two boxes labelled liquid capital (kinetic) and reserves (potential) with arrows flowing between them, inside a dashed ellipse labelled total wealth conserved."><figcaption>Wealth as a Hamiltonian system. Capital sloshes between liquid form (deployed, at risk — like kinetic energy) and reserves (cash and bonds — like potential energy) while the total is conserved, exactly as energy converts between kinetic and potential in mechanics.</figcaption></figure>
+
+<h2><span class="sn">§8.3</span>Wealth distribution as statistical mechanics</h2>
+<p>This is where <a href="statmech.html">Topic 7</a> pays a dividend. Take many agents who exchange money in random pairwise transactions, with the total amount of money fixed. Ask the same question Boltzmann asked of colliding gas molecules: what is the most probable distribution of the conserved quantity (there, energy; here, money) across the agents? The answer is the same exponential, for the same entropy-maximising reason — there are simply more ways to arrange the system into that distribution than any other.</p>
+<div class="box def"><span class="bt">The Boltzmann–Gibbs wealth distribution</span>
+<p>In the bulk of the population, wealth follows an exponential law, \(P(w)\propto e^{-w/\langle w\rangle}\), the direct analogue of the <a href="statmech.html">Boltzmann distribution</a>, with the average wealth \(\langle w\rangle\) (the angle brackets \(\langle\cdot\rangle\) denote an average) playing the role that temperature played for energy. Empirically this matches the income distribution of the broad population strikingly well. The very rich, however, do not sit on this exponential curve; they occupy a <strong>power-law</strong> (or <em>Pareto</em>) tail — a distribution that falls off far more slowly than an exponential, so that extreme wealth, while rare, is much less rare than an exponential would predict. This power-law tail emerges once the dynamics become <em>multiplicative</em> (your gains are proportional to what you already have, as with investment returns) rather than purely additive.</p></div>
+<div class="box"><span class="bt">Wealth condensation as a phase transition</span>
+<p>A <strong>phase transition</strong> is a sudden qualitative change in a system's collective state as a parameter is tuned past a critical value — water freezing into ice, or a magnet losing its magnetism when heated. Bouchaud and Mézard's 2000 model, <em>Wealth Condensation in a Simple Model of Economy</em>, shows that runaway inequality — wealth "condensing" into the hands of a vanishing fraction of agents — can emerge spontaneously from multiplicative randomness, and that it behaves mathematically like exactly such a phase transition. The same condensation phenomenon physicists study in cooled gases (Bose–Einstein condensation) reappears in the distribution of capital. The vocabulary of <a href="statmech.html">statistical mechanics</a> is not borrowed loosely here; it is the native language of the model.</p></div>
+
+<h2><span class="sn">§8.4</span>Brownian motion: the direct lineage</h2>
+<p>The most concrete bridge from physics to trading runs through randomness. A <strong>random walk</strong> is a path built from a sequence of random steps — think of a drunkard's wandering, each footstep in an unpredictable direction. <strong>Brownian motion</strong> is the continuous-time idealisation of a random walk: the erratic, jittering path traced by a tiny particle buffeted by countless random molecular collisions. The chronology is almost poetic: Louis Bachelier modelled the Paris stock exchange as a random walk in 1900 — <em>five years before</em> Einstein used the very same mathematics to explain the jittering of pollen grains in water, and thereby gave the first decisive evidence that atoms are real. Finance had the equation first; physics gave it its physical meaning.</p>
+<div class="box"><span class="bt">From random walks to Itô calculus</span>
+<p>That lineage runs straight to modern quantitative finance: Bachelier's random walk → Einstein's Brownian motion → the <em>stochastic calculus</em> of Itô (the calculus of quantities that evolve randomly; "stochastic" simply means "random") → the Black–Scholes model for pricing options. <strong>Itô's lemma</strong>, the workhorse of the field, is essentially a version of the Taylor expansion (the standard tool for approximating a function by polynomials) adapted to paths so jagged that a term which would normally vanish refuses to — the mathematical signature of a trajectory that is continuous everywhere but smooth nowhere, exactly like the <a href="quantum.html">quantum</a> paths Feynman later learned to sum over.</p></div>
+
+<h2><span class="sn">§8.5</span>Black–Scholes is a heat equation</h2>
+<p>The punchline that delights everyone who sees it for the first time: the <strong>Black–Scholes equation</strong> — the foundation of modern <em>derivatives</em> pricing, where a derivative is a financial contract (such as an <em>option</em>, the right to buy or sell an asset at a set price) whose value depends on some underlying asset — is the <strong>diffusion equation</strong> (also called the heat equation) of nineteenth-century physics wearing a disguise. The diffusion equation describes how heat spreads through a metal bar, or a drop of ink through still water; a change of variables turns it exactly into Black–Scholes. The "temperature" spreading through the bar and the price of an option evolving toward its expiry obey the same partial differential equation.</p>
+<div class="box"><span class="bt">Path integrals in finance</span>
+<p>Push the connection further and you reach Feynman's <strong>path integral</strong>, the formulation of <a href="quantum.html">quantum mechanics</a> in which a particle's probability amplitude is computed by summing a contribution from <em>every</em> possible path it could take. The same construction prices options: the value of a derivative can be written as an average over all the possible future paths the underlying price might follow, each weighted by its probability. Belal Baaquie's book <em>Quantum Finance</em> takes this entirely seriously, pricing exotic options with the full path-integral machinery. The diffusion equation, the path integral, the Hamiltonian — the core apparatus of physics turns out to be the core apparatus of quantitative finance, because both are, at bottom, the study of how probability flows.</p></div>
+
+<h2><span class="sn">§8.6</span>A word of caution</h2>
+<p>The analogies are real and productive, but they are analogies, and the discipline to know where they break is what separates a useful model from an expensive one. Markets differ from physical systems in ways that matter. The "particles" are people, who anticipate and react to the model itself — a gas molecule never reads the weather forecast and changes its behaviour, but a trader does. Conservation of wealth holds only under closed-system assumptions that fail precisely when they matter most, in a crisis when value evaporates or central banks create money. And the bell-curve (<em>Gaussian</em>) tails of the naïve Brownian model badly understate real risk.</p>
+<figure><img src="img/fat-tails.svg" alt="Two probability curves over the same axis: a narrow Gaussian bell curve and a curve with the same peak but much heavier tails, labelled fat tail."><figcaption>Why the Gaussian is dangerous in finance. Real market returns (red) have far heavier tails than the bell curve (blue): extreme moves — crashes and rallies — are vastly more likely than a normal model predicts. This is Lévy / fat-tailed behaviour.</figcaption></figure>
+<p>A <strong>Gaussian</strong> (the familiar symmetric "bell curve" of the normal distribution) assigns vanishingly small probability to extreme events; but real market returns have <strong>fat tails</strong> — extreme moves, crashes and rallies, occur far more often than the bell curve allows. They are better described by <em>Lévy</em> distributions, a family whose tails decay slowly enough to make rare catastrophes a regular feature rather than a once-in-a-universe surprise. The physicist's instinct — find the conserved quantity, identify the symmetry, write down the diffusion — is enormously powerful in finance. But the 2008 crisis was, in part, a lesson in what happens when models forget that the tails are fat. The map is not the territory, and in markets the territory occasionally moves.</p>
+
+<div class="pn"><a href="statmech.html">← Topic 7: Statistical Mechanics</a><a href="roadmap.html">The Self-Study Roadmap →</a></div>
+</div>
+
+<footer><div class="inner">
+<p><em>Physics from the Ground Up</em> — a personal set of intuition-first notes, written while working through Susskind's <em>Theoretical Minimum</em>, Griffiths, Landau &amp; Lifshitz and others. These are study notes, not a textbook; corrections and rabbit-holes welcome.</p>
+</div></footer>
+</main>
+</div>
+</body>
+</html>

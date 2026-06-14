@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="420" height="270" fill="#FAFBFE"/>
+<ellipse cx="210" cy="160" rx="130" ry="80" fill="none" stroke="#8A93A6" stroke-dasharray="4 4"/>
+<rect x="40" y="135" width="120" height="50" rx="8" fill="#2E9B9B" opacity="0.16" stroke="#2E9B9B"/>
+<text x="100" y="158" text-anchor="middle" class="sm" fill="#2E9B9B">liquid capital</text>
+<text x="100" y="174" text-anchor="middle" class="sm" fill="#2E9B9B">(kinetic)</text>
+<rect x="260" y="135" width="120" height="50" rx="8" fill="#C77D24" opacity="0.16" stroke="#C77D24"/>
+<text x="320" y="158" text-anchor="middle" class="sm" fill="#C77D24">reserves</text>
+<text x="320" y="174" text-anchor="middle" class="sm" fill="#C77D24">(potential)</text>
+<line x1="165" y1="150" x2="255" y2="150" class="cy2"/><polygon points="255,150 248.6,152.7 248.6,147.3" fill="#2E9B9B"/>
+<line x1="255" y1="170" x2="165" y2="170" class="am"/><polygon points="165,170 171.4,167.3 171.4,172.7" fill="#2E9B9B"/>
+<text x="210" y="60" text-anchor="middle" class="lbl">total wealth conserved</text>
+<text x="210" y="80" text-anchor="middle" class="sm">H = kinetic + potential</text>
+</svg>

@@ -1,0 +1,62 @@
+<div class="page">
+<p class="crumb"><b>Topic 6</b> · Classical Thermodynamics</p>
+<h1>Thermodynamics</h1>
+<p class="lede">Four laws, discovered by engineers before anyone knew atoms existed, that constrain every possible process in the universe — including, eventually, the universe itself. The remarkable thing is how little they assume and how much they forbid.</p>
+
+<h2><span class="sn">§T.1</span>Why thermodynamics is strange and powerful</h2>
+<p>Most of physics works <em>bottom-up</em>: write down what the small parts do, and deduce the behaviour of the whole. Thermodynamics is the great exception. It was built <em>top-down</em>, by people trying to make better steam engines in the nineteenth century, entirely in terms of things you can measure on a workbench — temperature, pressure, volume, heat, work — with no reference to atoms at all. That is its strangeness and its strength: because the laws never mention what a system is <em>made of</em>, they apply to absolutely everything, from a piston of steam to a black hole. Einstein thought it the one physical theory that would never be overthrown. We meet the four laws in the order history found them — except for the first, which was found last and numbered zero.</p>
+<p>This chapter is the <em>macroscopic</em> view: the laws as relations between measurable quantities. The next topic, <a href="statmech.html">statistical mechanics</a>, supplies the <em>microscopic</em> explanation — why these laws hold, in terms of atoms and counting. Read them as a matched pair: the what, then the why.</p>
+<div class="box def"><span class="bt">A few words first</span>
+<ul>
+<li>A <strong>system</strong> is whatever portion of the world we choose to study — a gas in a cylinder, a cup of coffee; everything else is the <em>surroundings</em>. An <strong>isolated system</strong> exchanges neither energy nor matter with its surroundings.</li>
+<li>A <strong>reservoir</strong> is a body so large that it can give or take heat without its own temperature changing appreciably — the ocean, as far as a thrown stone is concerned.</li>
+<li><strong>Equilibrium</strong> is the settled state a system reaches when left alone, with no further large-scale change — uniform temperature throughout, no net flows.</li>
+<li>A <strong>reversible</strong> process is an idealisation carried out so slowly, through a continuous sequence of equilibrium states, that it could be run backward through the same states with no trace left behind. Real processes are <em>irreversible</em> — they happen at finite speed and leave the world subtly more disordered. Reversible processes are the frictionless inclined planes of thermodynamics: never quite real, but the benchmark everything is measured against.</li>
+<li><strong>Pressure</strong> is force per unit area (a gas pushing on its container walls); <strong>volume</strong> is the space the system occupies. These, with temperature, are the everyday dials of the subject.</li>
+</ul></div>
+
+<h2><span class="sn">§T.2</span>The Zeroth Law: temperature exists</h2>
+<p>It sounds too obvious to state, which is exactly why it was overlooked until the others were already numbered.</p>
+<div class="box thm"><span class="bt">The Zeroth Law</span>
+<p>If system \(A\) is in thermal equilibrium with system \(B\), and \(B\) is in equilibrium with \(C\), then \(A\) is in equilibrium with \(C\).</p></div>
+<p>Why does this deserve to be a law? Because it is what <em>licenses the concept of temperature at all</em>. The law says thermal equilibrium is transitive — it sorts all systems into classes that are mutually in equilibrium — and "temperature" is simply the label we attach to each class. A thermometer works only because the Zeroth Law is true: we put the thermometer in equilibrium with \(B\), read its state, and trust that anything else giving the same reading would also be in equilibrium with \(B\). Without transitivity, a thermometer would tell you nothing about anything but itself. The law that seemed too trivial to mention turns out to be the foundation the other three stand on.</p>
+
+<h2><span class="sn">§T.3</span>The First Law: energy is conserved, heat is a form of it</h2>
+<p>The First Law is conservation of energy, with one crucial nineteenth-century insight bolted on: <strong>heat and work are both ways of transferring energy</strong>, and they are interconvertible. Before this, "heat" was thought to be a substance (caloric) that flowed; the First Law recognises it instead as energy in transit.</p>
+<div class="box thm"><span class="bt">The First Law</span>
+<p>\[\Delta U=Q-W,\]
+where \(U\) is the <strong>internal energy</strong> of a system, \(Q\) is the heat added <em>to</em> it, and \(W\) is the work done <em>by</em> it. The internal energy is a property of the state; heat and work are not — they are energy <em>crossing the boundary</em>, and how much of each depends on the path taken.</p></div>
+<p>That last distinction is the subtle heart of the law. Internal energy \(U\) is a <em>state function</em>: a system in a given state has a definite \(U\), full stop. But you cannot ask "how much heat does this system contain" — heat is not stored, it is transferred. Two processes connecting the same start and end states can involve completely different amounts of \(Q\) and \(W\) individually, yet their difference \(Q-W=\Delta U\) is always the same, because \(U\) only cares about the endpoints. This is exactly the distinction between a path-independent quantity and a path-dependent one — the same idea that, in <a href="lagrangian.html">mechanics</a>, separated conservative forces (with a potential) from forces like friction.</p>
+<p>The work done by a gas as it expands is the area under its curve on a pressure–volume diagram, which makes the \(P\)–\(V\) diagram the natural stage for thermodynamic processes:</p>
+<figure><img src="img/pv-diagram.svg" alt="A pressure-volume diagram showing an isotherm, the curve PV = constant, with the area beneath it representing work done by the gas."><figcaption>A process drawn on a pressure–volume diagram. The work done by the gas, \(W=\int P\,\mathrm dV\), is the area under the curve — which is why two paths between the same endpoints can deliver different work, while \(\Delta U\) depends only on the endpoints.</figcaption></figure>
+
+<h2><span class="sn">§T.4</span>The Second Law: the one with teeth</h2>
+<p>The First Law says you cannot win — you cannot get more energy out than you put in. The Second Law says something far more restrictive and far more interesting: <em>you cannot even break even</em>. It is the law that gives time a direction and forbids a long list of things that the First Law would happily permit.</p>
+<p>It has several equivalent statements, and seeing that they are equivalent is part of understanding it:</p>
+<div class="box thm"><span class="bt">The Second Law — three faces</span>
+<ol>
+<li><strong>Clausius:</strong> heat does not spontaneously flow from a colder body to a hotter one.</li>
+<li><strong>Kelvin:</strong> no process can take heat from a single reservoir and convert it <em>entirely</em> into work, with no other effect.</li>
+<li><strong>Entropy:</strong> the total entropy of an isolated system never decreases: \(\Delta S\ge0\).</li>
+</ol>
+<p>These look unrelated and are provably the same statement — a machine that violated one could be wired to violate the others.</p></div>
+<p>The third form introduces <strong>entropy</strong>, the quantity this whole chapter has been circling. Macroscopically, the change in entropy when heat \(\mathrm dQ\) flows reversibly into a system at temperature \(T\) is \(\mathrm dS=\mathrm dQ/T\). Like internal energy, entropy is a state function — a system in a given state has a definite entropy. Unlike energy, it is not conserved: in any real (irreversible) process, the total entropy of the world goes <em>up</em>. This is the law that explains why the cream stirred into your coffee never unstirs, why heat engines must waste some heat, and why time has a direction at all. The microscopic reason for the rise — that entropy counts the number of microscopic arrangements — is the subject of the <a href="statmech.html">next topic</a>; here it is simply a law extracted from the stubborn behaviour of engines.</p>
+
+<h2><span class="sn">§T.5</span>Heat engines and the limit on efficiency</h2>
+<p>The Second Law was born from a practical question: how much work can you squeeze from a given amount of heat? A <strong>heat engine</strong> takes in heat \(Q_H\) from a hot reservoir, converts some of it to useful work \(W\), and dumps the rest \(Q_C\) into a cold reservoir. The First Law fixes \(W=Q_H-Q_C\); the Second Law forbids \(Q_C\) from being zero.</p>
+<figure><img src="img/heat-engine.svg" alt="A heat engine schematic: heat Q_H flows from a hot reservoir into an engine, which outputs work W and dumps waste heat Q_C into a cold reservoir."><figcaption>A heat engine. Heat \(Q_H\) enters from the hot reservoir; the engine produces work \(W\) and must reject some waste heat \(Q_C\) to the cold reservoir. The Kelvin statement of the Second Law forbids \(Q_C=0\) — you can never convert all the heat to work.</figcaption></figure>
+<div class="box thm"><span class="bt">Carnot efficiency</span>
+<p>The efficiency of an engine is \(\eta=W/Q_H=1-Q_C/Q_H\). The Second Law caps it: no engine working between temperatures \(T_H\) and \(T_C\) can do better than the ideal reversible (Carnot) engine, for which
+\[\eta_{\max}=1-\frac{T_C}{T_H}.\]</p></div>
+<p>This is a stunning result, and worth pausing on. It says the maximum possible efficiency depends on <em>nothing</em> but the two temperatures — not the working fluid, not the cleverness of the engineering, not the design of the pistons. A perfect engine running between boiling water (373 K) and room temperature (293 K) can convert at most \(1-293/373\approx21\%\) of its heat to work, no matter what. The only way to approach 100% is to make the cold reservoir approach absolute zero — which the Third Law says you can never quite reach. The waste heat is not an engineering failure; it is a tax levied by the Second Law, and it is why power stations have cooling towers.</p>
+
+<h2><span class="sn">§T.6</span>The Third Law: absolute zero is unreachable</h2>
+<div class="box thm"><span class="bt">The Third Law</span>
+<p>As the temperature of a system approaches absolute zero, its entropy approaches a constant minimum (zero for a perfect crystal). A consequence: you cannot reach absolute zero in any finite number of steps.</p></div>
+<p>Intuitively, cooling works by repeatedly extracting energy, but each step becomes less effective as you approach the bottom — there is less and less entropy left to remove, so each halving of temperature takes more effort than the last, and the finish line recedes forever. Absolute zero is an asymptote, not a destination. It also fixes the otherwise-arbitrary zero point of entropy: at \(T=0\) a perfect crystal sits in its single lowest-energy arrangement, so \(\Omega=1\) and (looking ahead to the <a href="statmech.html">counting formula</a>) \(S=k_B\ln 1=0\).</p>
+
+<h2><span class="sn">§T.7</span>The arrow that points at everything</h2>
+<p>The four laws are often summarised, cynically and accurately, as: <em>you can't win (First), you can't break even (Second), and you can't get out of the game (Third)</em>. But their reach is far larger than steam engines. The relentless increase of entropy is, as far as we know, the deepest physical basis for the direction of time itself — the reason the past differs from the future. Extrapolated to the cosmos, the Second Law predicts a far-future "heat death" in which all energy is uniformly spread and no further work is possible. A theory built to improve Victorian machinery turns out to govern the fate of the universe. That is why we now ask <em>why</em> entropy must increase — and for that we finally open the box and look at the atoms.</p>
+
+<div class="pn"><a href="quantum.html">← Topic 5: Quantum Mechanics</a><a href="statmech.html">Topic 7: Statistical Mechanics →</a></div>
+</div>

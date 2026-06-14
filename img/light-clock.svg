@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="480" height="310" fill="#FAFBFE"/>
+<text x="95" y="40" text-anchor="middle" class="lbl">at rest</text>
+<line x1="60" y1="70" x2="130" y2="70" class="ax"/><line x1="60" y1="250" x2="130" y2="250" class="ax"/>
+<line x1="95" y1="70" x2="95" y2="250" class="cy"/>
+<line x1="95" y1="160" x2="95" y2="120" class="cy"/><polygon points="95,120 97.3,125.5 92.7,125.5" fill="#2E9B9B"/>
+<text x="100" y="270" text-anchor="middle" class="sm">light bounces straight up</text>
+<text x="370" y="40" text-anchor="middle" class="lbl">moving past you</text>
+<line x1="300" y1="70" x2="360" y2="70" class="ax"/><line x1="380" y1="250" x2="440" y2="250" class="ax"/>
+<line x1="330" y1="70" x2="410" y2="250" class="am"/>
+<text x="370" y="270" text-anchor="middle" class="sm">longer diagonal path</text>
+<text x="370" y="290" text-anchor="middle" class="sm">— same c, so more time per tick</text>
+</svg>

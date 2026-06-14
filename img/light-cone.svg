@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="440" height="360" fill="#FAFBFE"/>
+<line x1="210" y1="330" x2="210" y2="30" class="ax"/><polygon points="210,30 212.7,36.4 207.3,36.4" fill="#1B2A4A"/><line x1="40" y1="180" x2="400" y2="180" class="ax"/><polygon points="400,180 393.6,182.7 393.6,177.3" fill="#1B2A4A"/>
+<text x="206" y="24" class="lbl">t</text><text x="406" y="185" class="lbl">x</text>
+<line x1="210" y1="180" x2="350" y2="40" stroke="#C77D24" stroke-width="2"/>
+<line x1="210" y1="180" x2="70" y2="40" stroke="#C77D24" stroke-width="2"/>
+<line x1="210" y1="180" x2="350" y2="320" stroke="#C77D24" stroke-width="2"/>
+<line x1="210" y1="180" x2="70" y2="320" stroke="#C77D24" stroke-width="2"/>
+<polygon points="210,180 330,60 90,60" fill="#2E9B9B" opacity="0.12"/>
+<polygon points="210,180 330,300 90,300" fill="#2E9B9B" opacity="0.12"/>
+<text x="218" y="80" class="sm" fill="#2E9B9B">future (timelike)</text>
+<text x="95" y="288" class="sm" fill="#2E9B9B">past</text>
+<text x="305" y="54" class="sm" fill="#C77D24">light</text>
+<text x="320" y="172" class="sm">spacelike:</text><text x="320" y="190" class="sm">no causal link</text>
+<circle cx="210" cy="180" r="5" class="fill-ink"/><text x="216" y="198" class="sm">here, now</text>
+</svg>

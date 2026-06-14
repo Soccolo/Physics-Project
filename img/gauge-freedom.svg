@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 310" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="510" height="310" fill="#FAFBFE"/>
+<rect x="30" y="50" width="180" height="210" rx="8" fill="none" stroke="#D7DBE4"/>
+<rect x="300" y="50" width="180" height="210" rx="8" fill="none" stroke="#D7DBE4"/>
+<text x="120" y="40" text-anchor="middle" class="lbl">potentials (φ, A)</text>
+<text x="390" y="40" text-anchor="middle" class="lbl">fields (E, B)</text>
+<text x="50" y="95" class="sm">choice 1:  φ, A</text>
+<text x="50" y="150" class="sm">choice 2:  φ − ∂χ/∂t,</text>
+<text x="78" y="168" class="sm">A + ∇χ</text>
+<text x="50" y="220" class="sm">(any χ you like)</text>
+<line x1="212" y1="100" x2="298" y2="140" class="cy2"/><polygon points="298,140 291.0,139.8 293.3,134.8" fill="#2E9B9B"/>
+<line x1="212" y1="160" x2="298" y2="150" class="cy2"/><polygon points="298,150 291.9,153.5 291.3,148.0" fill="#2E9B9B"/>
+<text x="372" y="150" text-anchor="middle" class="lbl" fill="#2E9B9B">same E, B</text>
+<text x="255" y="290" text-anchor="middle" class="sm">the potentials carry extra information the fields never use — the gauge freedom</text>
+</svg>

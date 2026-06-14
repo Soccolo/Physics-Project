@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 320" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="470" height="320" fill="#FAFBFE"/>
+<circle cx="230" cy="165" r="26" fill="#2E9B9B" opacity="0.18" stroke="#2E9B9B"/>
+<text x="243" y="169" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="239" y="178" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="230" y="182" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="221" y="178" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="217" y="169" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="221" y="160" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="230" y="156" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="239" y="160" text-anchor="middle" class="sm" fill="#2E9B9B">•</text>
+<text x="230" y="129" text-anchor="middle" class="sm" fill="#2E9B9B">B ≠ 0 (flux Φ)</text>
+<circle cx="60" cy="165" r="6" class="fill-ink"/><text x="40" y="189" class="sm">electron</text>
+<line x1="400" y1="80" x2="400" y2="250" stroke="#1B2A4A" stroke-width="3"/><text x="408" y="170" class="sm">screen</text>
+<path d="M60 165 Q 230 60 400 165" class="cy" fill="none"/>
+<path d="M60 165 Q 230 270 400 165" class="am" fill="none"/>
+<text x="150" y="92" class="sm" fill="#2E9B9B">path 1</text>
+<text x="150" y="250" class="sm" fill="#C77D24">path 2</text>
+<text x="120" y="300" class="sm">B = 0 along both paths, yet the enclosed flux shifts the interference</text>
+</svg>

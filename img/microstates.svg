@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 245" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="420" height="245" fill="#FAFBFE"/>
+<rect x="40" y="60" width="120" height="90" fill="none" stroke="#1B2A4A" stroke-width="1.4"/><circle cx="52" cy="72" r="4" class="fill-cy"/><circle cx="64" cy="74" r="4" class="fill-cy"/><circle cx="56" cy="84" r="4" class="fill-cy"/><circle cx="68" cy="86" r="4" class="fill-cy"/><circle cx="60" cy="94" r="4" class="fill-cy"/><text x="100" y="172" text-anchor="middle" class="sm">few ways (low entropy)</text>
+<rect x="240" y="60" width="120" height="90" fill="none" stroke="#1B2A4A" stroke-width="1.4"/><circle cx="280" cy="139" r="4" class="fill-cy"/><circle cx="266" cy="117" r="4" class="fill-cy"/><circle cx="327" cy="130" r="4" class="fill-cy"/><circle cx="330" cy="78" r="4" class="fill-cy"/><circle cx="327" cy="71" r="4" class="fill-cy"/><text x="300" y="172" text-anchor="middle" class="sm">many ways (high entropy)</text>
+<line x1="168" y1="105" x2="238" y2="105" class="cy2"/><polygon points="238,105 230.6,108.1 230.6,101.9" fill="#2E9B9B"/>
+<text x="203" y="98" text-anchor="middle" class="sm" fill="#2E9B9B">S = k ln Ω</text>
+<text x="200" y="225" text-anchor="middle" class="sm">systems drift toward macrostates with more microstates — that is the arrow of time</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 360" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="380" height="360" fill="#FAFBFE"/>
+<rect x="40" y="40" width="300" height="44" rx="6" fill="#B7410E" opacity="0.18" stroke="#B7410E"/>
+<text x="190" y="68" text-anchor="middle" class="lbl" fill="#B7410E">hot reservoir  T_H</text>
+<rect x="40" y="270" width="300" height="44" rx="6" fill="#2E9B9B" opacity="0.18" stroke="#2E9B9B"/>
+<text x="190" y="298" text-anchor="middle" class="lbl" fill="#2E9B9B">cold reservoir  T_C</text>
+<circle cx="190" cy="177" r="52" fill="#FAFBFE" stroke="#1B2A4A" stroke-width="1.6"/>
+<text x="190" y="182" text-anchor="middle" class="lbl">engine</text>
+<line x1="190" y1="86" x2="190" y2="123" class="rd"/><polygon points="190,123 186.9,115.6 193.1,115.6" fill="#2E9B9B"/>
+<text x="200" y="110" class="sm" fill="#B7410E">Q_H in</text>
+<line x1="190" y1="231" x2="190" y2="268" class="cy"/><polygon points="190,268 186.9,260.6 193.1,260.6" fill="#2E9B9B"/>
+<text x="200" y="255" class="sm" fill="#2E9B9B">Q_C out</text>
+<line x1="242" y1="177" x2="330" y2="177" class="am"/><polygon points="330,177 322.6,180.1 322.6,173.9" fill="#2E9B9B"/>
+<text x="300" y="168" text-anchor="middle" class="lbl" fill="#C77D24">work W</text>
+<text x="190" y="345" text-anchor="middle" class="sm">W = Q_H − Q_C   ·   efficiency η = 1 − Q_C/Q_H ≤ 1 − T_C/T_H</text>
+</svg>

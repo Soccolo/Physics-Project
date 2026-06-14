@@ -1,0 +1,59 @@
+<div class="page">
+<p class="crumb"><b>Topic 2</b> · Lagrangian &amp; Hamiltonian Mechanics</p>
+<h1>The Lagrangian and Hamiltonian</h1>
+<p class="lede">Nature isn't really pushed around by forces moment to moment. Given where a system starts and ends, it takes the one path that makes a certain quantity stationary — as if it surveyed all possible histories and chose the one with the least fuss.</p>
+
+<h2><span class="sn">§2.1</span>The principle of least action</h2>
+<p>Here is the reframing. Instead of asking "what force acts at each instant?", fix the system's start and end states and consider <em>every</em> conceivable path between them. To each path assign a single number, the <strong>action</strong>. The path nature actually takes is the one for which the action is <em>stationary</em>.</p>
+<p>Two words there need unpacking. A <strong>path</strong> here means a complete history — the full record of where the system is at every instant between the start time and the end time, not just a route through space. And <strong>stationary</strong> is a term from calculus: a quantity is stationary at a point where small changes in the input produce no first-order change in the output — the flat bottom of a valley, the flat top of a hill, or a momentary level stretch. At such a point the derivative is zero. So "the action is stationary" means: nudge the path slightly and, to first order, the action does not change.</p>
+<div class="box def"><span class="bt">The Lagrangian and the action</span>
+<p>The <strong>Lagrangian</strong> is
+\[L=T-V,\]
+the kinetic energy \(T\) minus the potential energy \(V\) (both defined in <a href="mechanics.html">Topic 1</a>). Note the minus sign — this is <em>not</em> the total energy, which would be \(T+V\). The <strong>action</strong> \(S\) is the Lagrangian accumulated along a path, that is, integrated over the time of the journey:
+\[S=\int_{t_1}^{t_2}L\,\mathrm dt.\]
+The integral here simply means "add up \(L\) over every instant from \(t_1\) to \(t_2\)." The true motion is the path for which \(S\) is stationary, written \(\delta S=0\), where \(\delta\) denotes a small variation of the whole path.</p></div>
+<figure><img src="img/least-action.svg" alt="Two fixed endpoints A and B, with several dashed candidate paths between them and one solid path marked as the true path of least action."><figcaption>The principle of least action. Of all conceivable paths from A to B (dashed), nature takes the one for which the action \(S=\int L\,\mathrm dt\) is stationary (solid) — small variations around it leave \(S\) unchanged to first order.</figcaption></figure>
+<p>This is not mysticism, and it is not teleology — the particle does not "know" its destination in advance. It is a mathematically exact restatement of Newton. Imposing \(\delta S=0\) yields the <strong>Euler–Lagrange equation</strong>,
+\[\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0,\]
+where the symbol \(\partial\) denotes a <em>partial derivative</em> — the rate of change of \(L\) with respect to one of its variables while the others are held fixed. For the simple case \(L=\tfrac12m\dot q^2-V(q)\), working the equation through gives back \(m\ddot q=-V'(q)\), which is exactly \(F=ma\) with the force \(F=-V'(q)\) (the force is minus the slope of the potential-energy landscape). The physical content is identical to Newton's; the <em>face</em> is utterly different, and the new face has three superpowers.</p>
+<div class="box"><span class="bt">Why the Lagrangian is worth the trouble</span>
+<ol>
+<li><strong>Any coordinates you like.</strong> Angles, distances, weird hybrids — the Euler–Lagrange equation has the same form in all of them. No more painstakingly resolving vectors along awkward axes.</li>
+<li><strong>Constraints for free.</strong> A <em>constraint</em> is a restriction on the motion — a bead threaded on a wire, a pendulum bob fixed to a rod. Choose coordinates that respect the constraint (the angle of the pendulum rather than its \(x\) and \(y\)) and the constraint forces vanish from the problem entirely.</li>
+<li><strong>Symmetries become visible.</strong> This is the big one, and it gets its own section below.</li>
+</ol></div>
+
+<h2><span class="sn">§2.2</span>Noether's theorem: symmetry becomes conservation</h2>
+<p>Here is the first appearance of the idea that runs through the whole site. We need one definition first. A <strong>symmetry</strong> is a change you can make to a system that leaves something important unchanged — rotating a perfect sphere leaves it looking identical, so a sphere has rotational symmetry. A <strong>continuous</strong> symmetry is one you can apply in arbitrarily small amounts (you can rotate by any tiny angle), as opposed to a discrete symmetry like a mirror flip. Now ask of a Lagrangian: is there a continuous way to nudge the system that leaves \(L\) unchanged?</p>
+<div class="box thm"><span class="bt">Noether's theorem</span>
+<p>Every continuous symmetry of the Lagrangian corresponds to a <strong>conserved quantity</strong> — a number that does not change as the system evolves.</p></div>
+<p>The examples are not coincidences — they are the <em>reason</em> the conservation laws exist:</p>
+<ul>
+<li>If \(L\) doesn't change when you shift the system in <strong>time</strong> (the laws are the same today as yesterday) → <strong>energy</strong> is conserved.</li>
+<li>If \(L\) doesn't change when you shift it in <strong>space</strong> (here is the same as there) → <strong>momentum</strong> is conserved.</li>
+<li>If \(L\) doesn't change when you <strong>rotate</strong> it (no preferred direction) → <strong>angular momentum</strong> is conserved. (Angular momentum is the rotational cousin of momentum — "how much turning" a system carries.)</li>
+</ul>
+<p>Conservation of energy is not a brute fact you memorise; it is the shadow cast by the fact that the laws of physics do not care what time it is. Once you have seen this, you cannot unsee it — and it is exactly the lens through which gauge symmetry, in the next topic, will hand us electric charge.</p>
+
+<h2><span class="sn">§2.3</span>The Hamiltonian: the energy-perspective sibling</h2>
+<p>The Lagrangian lives in terms of position and <em>velocity</em>, \((q,\dot q)\). The Hamiltonian re-expresses everything in terms of position and <em>momentum</em>, \((q,p)\) — back to the phase-space partners of <a href="mechanics.html">Topic 1</a>. The bridge between the two is a piece of mathematics worth knowing in its own right.</p>
+<div class="box def"><span class="bt">The Legendre transform</span>
+<p>In this framework the momentum is <em>defined</em> from the Lagrangian by \(p=\dfrac{\partial L}{\partial\dot q}\) (the rate of change of \(L\) as the velocity \(\dot q\) varies). The <strong>Hamiltonian</strong> is then built by the recipe
+\[H=p\dot q-L,\]
+with \(\dot q\) everywhere eliminated in favour of \(p\). This particular swap — trading "velocity" for "momentum" as the variable of choice — is called a <em>Legendre transform</em>; it is a standard mathematical move for changing which quantity you treat as independent, and the very same operation appears in <a href="thermodynamics.html">thermodynamics</a> to pass between energy and free energy. For the usual kinetic-plus-potential systems the recipe gives simply
+\[H=T+V,\]
+the total energy — and now you see why the Lagrangian's minus sign mattered: the Legendre transform flips it back to a plus.</p></div>
+<div class="box thm"><span class="bt">Hamilton's equations</span>
+<p>The equations of motion become a pair of beautifully symmetric first-order equations:
+\[\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}.\]
+("First-order" means they involve only first derivatives — rates of change — not accelerations, which makes them especially clean to analyse.)</p></div>
+<figure><img src="img/symplectic-flow.svg" alt="A phase-space vector field circulating around the origin, with a small rectangular patch carried along the flow while keeping the same area."><figcaption>Hamilton's equations as a flow on phase space. The vector field circulates points around the origin (for an oscillator); the amber patch is carried along but never changes area — Liouville's theorem, the conservation of phase-space volume.</figcaption></figure>
+<p>Stare at that pair of equations. Up to a single minus sign, \(q\) and \(p\) play interchangeable roles — exactly the partnership promised in Topic 1. The asymmetry of that lone minus is the <strong>symplectic structure</strong> of phase space (the formal name for this position–momentum pairing with its built-in minus sign), and it is no exaggeration to say that this minus is one of the most important characters in physics. It is what makes phase-space volume conserved — <strong>Liouville's theorem</strong>, which says a blob of possible states can be stirred and stretched by the dynamics but never compressed in total volume. It is the classical seed of the <em>commutator</em> in <a href="quantum.html">quantum mechanics</a>. And it is the geometry underneath the conserved-wealth flows of <a href="econophysics.html">econophysics</a>.</p>
+<div class="box"><span class="bt">Two readings of the Hamiltonian</span>
+<p>\(H\) is both the <em>energy</em> of the system and the <em>generator of time evolution</em> — meaning it is the single object whose derivatives (through Hamilton's equations) dictate how every coordinate changes in the next instant. That double role, energy and clock at once, is why the Hamiltonian, not the Lagrangian, is the object that survives into quantum mechanics, where the energy operator \(\hat H\) drives the Schrödinger equation forward in time.</p></div>
+
+<h2><span class="sn">§2.4</span>What this buys us next</h2>
+<p>We now have a formulation of mechanics that works in any coordinates, handles constraints, exposes conservation laws as symmetries, and treats position and momentum as equal partners. Crucially, it is also the only framework flexible enough to absorb the velocity-dependent Lorentz force cleanly — the very problem we left hanging at the end of <a href="mechanics.html">Topic 1</a>. With the Lagrangian in hand, electromagnetism, and the astonishing idea hiding inside it, comes into reach.</p>
+
+<div class="pn"><a href="mechanics.html">← Topic 1: Classical Mechanics</a><a href="electromagnetism.html">Topic 3: Electromagnetism &amp; Gauge →</a></div>
+</div>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="400" height="300" fill="#FAFBFE"/>
+<line x1="170" y1="250" x2="170" y2="40" class="ax"/><polygon points="170,40 172.7,46.4 167.3,46.4" fill="#1B2A4A"/><line x1="170" y1="250" x2="360" y2="250" class="ax"/><polygon points="360,250 353.6,252.7 353.6,247.3" fill="#1B2A4A"/>
+<text x="148" y="48" class="lbl">|1⟩</text><text x="366" y="255" class="lbl">|0⟩</text>
+<line x1="170" y1="250" x2="265.3854675619769" y2="97.35134269184331" class="cy"/><polygon points="265.3854675619769,97.35134269184331 264.0,106.2 258.0,102.5" fill="#2E9B9B"/>
+<text x="235.3854675619769" y="87.35134269184331" class="lbl" fill="#2E9B9B">|ψ⟩ = α|0⟩ + β|1⟩</text>
+<line x1="265" y1="97" x2="265" y2="250" class="gr dash"/>
+<line x1="265" y1="97" x2="170" y2="97" class="gr dash"/>
+<text x="210" y="268" class="sm">|α|² → P(0)</text>
+<text x="130" y="174" class="sm" text-anchor="end">|β|² → P(1)</text>
+<path d="M 220 250 A 50 50 0 0 0 196 208" fill="none" stroke="#8A93A6"/>
+</svg>

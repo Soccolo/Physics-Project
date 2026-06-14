@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" font-family="Iowan Old Style, Palatino, Georgia, serif">
+<style>
+.lbl{font-size:15px;fill:#1B2A4A} .sm{font-size:12px;fill:#8A93A6} .ax{stroke:#1B2A4A;stroke-width:1.4}
+.gr{stroke:#D7DBE4;stroke-width:.8} .cy{stroke:#2E9B9B;fill:none;stroke-width:2.2}
+.cy2{stroke:#5BC8C8;fill:none;stroke-width:2} .am{stroke:#C77D24;fill:none;stroke-width:2.2}
+.rd{stroke:#B7410E;fill:none;stroke-width:2.2} .dash{stroke-dasharray:5 4}
+.fill-cy{fill:#2E9B9B} .fill-am{fill:#C77D24} .fill-rd{fill:#B7410E} .fill-ink{fill:#1B2A4A}
+text{fill:#1B2A4A}
+</style>
+<rect x="0" y="0" width="470" height="330" fill="#FAFBFE"/>
+<circle cx="230" cy="170" r="95" class="cy2 dash"/>
+<text x="70" y="60" class="sm" text-anchor="middle">×</text>
+<text x="70" y="106" class="sm" text-anchor="middle">×</text>
+<text x="70" y="152" class="sm" text-anchor="middle">×</text>
+<text x="70" y="198" class="sm" text-anchor="middle">×</text>
+<text x="70" y="244" class="sm" text-anchor="middle">×</text>
+<text x="116" y="60" class="sm" text-anchor="middle">×</text>
+<text x="116" y="106" class="sm" text-anchor="middle">×</text>
+<text x="116" y="152" class="sm" text-anchor="middle">×</text>
+<text x="116" y="198" class="sm" text-anchor="middle">×</text>
+<text x="116" y="244" class="sm" text-anchor="middle">×</text>
+<text x="162" y="60" class="sm" text-anchor="middle">×</text>
+<text x="208" y="60" class="sm" text-anchor="middle">×</text>
+<text x="208" y="152" class="sm" text-anchor="middle">×</text>
+<text x="208" y="198" class="sm" text-anchor="middle">×</text>
+<text x="254" y="60" class="sm" text-anchor="middle">×</text>
+<text x="254" y="152" class="sm" text-anchor="middle">×</text>
+<text x="254" y="198" class="sm" text-anchor="middle">×</text>
+<text x="300" y="60" class="sm" text-anchor="middle">×</text>
+<text x="346" y="60" class="sm" text-anchor="middle">×</text>
+<text x="346" y="106" class="sm" text-anchor="middle">×</text>
+<text x="346" y="152" class="sm" text-anchor="middle">×</text>
+<text x="346" y="198" class="sm" text-anchor="middle">×</text>
+<text x="346" y="244" class="sm" text-anchor="middle">×</text>
+<text x="392" y="60" class="sm" text-anchor="middle">×</text>
+<text x="392" y="106" class="sm" text-anchor="middle">×</text>
+<text x="392" y="152" class="sm" text-anchor="middle">×</text>
+<text x="392" y="198" class="sm" text-anchor="middle">×</text>
+<text x="392" y="244" class="sm" text-anchor="middle">×</text>
+<circle cx="308.4" cy="116.4" r="7" class="fill-cy"/>
+<text x="316" y="108" class="lbl">q</text>
+<line x1="308.4068834164194" y1="116.35896502747164" x2="347.9318565540719" y2="174.13245807114913" class="cy"/><polygon points="347.9318565540719,174.13245807114913 341.2,169.8 346.3,166.3" fill="#2E9B9B"/>
+<text x="354" y="174" class="lbl" fill="#2E9B9B">v</text>
+<line x1="308.4068834164194" y1="116.35896502747164" x2="263.0134245963871" y2="147.41430106419858" class="am"/><polygon points="263.0134245963871,147.41430106419858 267.3,140.7 270.9,145.8" fill="#2E9B9B"/>
+<text x="264" y="137" class="lbl" fill="#C77D24">F = qv×B</text>
+<text x="40" y="36" class="sm">B into page (×)  ·  speed constant, only direction bends</text>
+</svg>
